@@ -48,18 +48,18 @@ body,
   position: absolute;
   top: 14px;
   left: 16px;
-  height: 28px;
+  height: 40px;
   width: auto;
   object-fit: contain;
   background: rgba(255, 255, 255, 0.94);
-  padding: 3px 8px;
-  border-radius: 7px;
+  padding: 4px 10px;
+  border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
   z-index: 10;
 }
 
 #hud-top-left {
-  top: 52px;
+  top: 66px;
   left: 16px;
   min-width: 240px;
 }
