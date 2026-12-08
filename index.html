@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pangya: Ice Spa — Hole 1 (Par 3)</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="game-root">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- Top-Left: Hole Info & Score -->
+      <div id="hud-top-left" class="hud-panel">
+        <div class="hole-badge">
+          <span class="hole-num">HOLE 1</span>
+          <span class="hole-par">PAR 3</span>
+          <span class="hole-dist" id="hole-total-dist">236Y (-7.5m)</span>
+        </div>
+        <div class="course-title">Ice Spa</div>
+        <div class="stroke-row">
+          <div class="stat-box">
+            <span class="stat-label">SHOT</span>
+            <span class="stat-value" id="shot-count">1</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">TO PIN</span>
+            <span class="stat-value" id="dist-to-pin">339Y</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">LIE</span>
+            <span class="stat-value lie-tag" id="lie-label">TEE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top-Center: Pangya / Shot Banner -->
+      <div id="shot-banner" class="shot-banner hidden">PANGYA!</div>
+
+      <!-- Top-Right: Wind & Minimap -->
+      <div id="hud-top-right">
+        <div class="hud-panel wind-panel">
+          <div class="wind-compass">
+            <div class="wind-arrow" id="wind-arrow">▲</div>
+          </div>
+          <div class="wind-info">
+            <span class="stat-label">WIND</span>
+            <span class="wind-speed" id="wind-speed">3.2m</span>
+          </div>
+        </div>
+        <div class="hud-panel minimap-panel">
+          <canvas id="minimap-canvas" width="140" height="220"></canvas>
+        </div>
+      </div>
+
+      <!-- Bottom-Left: Club Selector & Special Shots -->
+      <div id="hud-bottom-left" class="hud-panel">
+        <div class="club-row">
+          <button id="btn-club-prev" class="icon-btn" title="Previous Club (Q)">◀</button>
+          <div class="club-display">
+            <span id="club-name" class="club-name">1W</span>
+            <span id="club-max" class="club-max">245Y</span>
+          </div>
+          <button id="btn-club-next" class="icon-btn" title="Next Club (E)">▶</button>
+        </div>
+
+        <div class="gauge-row">
+          <div class="gauge-label">
+            <span>PANGYA GAUGE</span>
+            <span id="pangya-gauge-text">1 / 3</span>
+          </div>
+          <div class="gauge-track">
+            <div id="pangya-gauge-fill" class="gauge-fill" style="width: 34%"></div>
+          </div>
+        </div>
+
+        <div class="special-row">
+          <button class="special-btn active" data-special="normal">Normal</button>
+          <button class="special-btn" data-special="tomahawk" title="High drop, zero roll (1 Gauge)">Tomahawk</button>
+          <button class="special-btn" data-special="cobra" title="Low laser, cuts wind (1 Gauge)">Cobra</button>
+          <button class="special-btn" data-special="spike" title="High power dive (1 Gauge)">Spike</button>
+        </div>
+      </div>
+
+      <!-- Bottom-Center: 3-Click Power Bar -->
+      <div id="hud-bottom-center">
+        <div id="controls-hint" class="controls-hint">
+          <span><b>คลิกขวา+ลาก</b> เล็ง</span>
+          <span><b>คลิกซ้ายค้าง</b> ชาร์จพลังแล้วปล่อย</span>
+          <span><b>Q / E</b> เปลี่ยนไม้</span>
+          <span><b>Tab</b> ซูมกรีน</span>
+        </div>
+        <div class="power-bar-wrapper">
+          <div class="power-bar-labels">
+            <span id="power-pct">0%</span>
+            <span id="swing-instruction">คลิกซ้ายค้าง (หรือ SPACE) เพื่อเริ่มสวิง</span>
+            <span id="target-power-yards">245Y</span>
+          </div>
+          <div class="power-bar-track" id="power-bar-track">
+            <div class="power-fill" id="power-fill"></div>
+            <div class="pangya-zone" id="pangya-zone"></div>
+            <div class="pin-target-marker hidden" id="pin-target-marker" title="ระยะพอดีธง"></div>
+            <div class="power-marker hidden" id="power-marker"></div>
+            <div class="cursor-needle" id="cursor-needle"></div>
+          </div>
+          <div class="power-ticks">
+            <span>100%</span>
+            <span>75%</span>
+            <span>50%</span>
+            <span>25%</span>
+            <span>PANGYA</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom-Right: Ball Spin / Curve Pad & Camera Toggle -->
+      <div id="hud-bottom-right" class="hud-panel">
+        <div class="spin-header">
+          <span>SPIN / CURVE</span>
+          <button id="btn-spin-reset" class="mini-btn">Reset</button>
+        </div>
+        <div class="ball-pad" id="ball-pad" title="คลิกเพื่อปรับจุดตี (Spin/Curve)">
+          <div class="ball-crosshair-h"></div>
+          <div class="ball-crosshair-v"></div>
+          <div class="ball-dot" id="ball-dot"></div>
+        </div>
+        <div class="spin-readout" id="spin-readout">Center</div>
+        <button id="btn-cam-zoom" class="cam-btn">🔍 View Green (Tab)</button>
+      </div>
+
+      <!-- Hole Complete Modal -->
+      <div id="hole-modal" class="modal-backdrop hidden">
+        <div class="modal-card">
+          <div class="modal-badge" id="modal-score-name">BIRDIE!</div>
+          <h2>Hole 1 — Ice Spa</h2>
+          <p class="modal-subtitle" id="modal-score-detail">3 Strokes (Par 3 • E)</p>
+          <div class="modal-stats">
+            <div><span>Pangya Hits</span><strong id="stat-pangya-hits">0</strong></div>
+            <div><span>Max Drive</span><strong id="stat-max-drive">0Y</strong></div>
+          </div>
+          <button id="btn-play-again" class="primary-btn">เล่นใหม่อีกครั้ง</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
