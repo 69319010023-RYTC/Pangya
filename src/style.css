@@ -44,8 +44,22 @@ body,
 }
 
 /* Top-Left */
+.corner-logo {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  height: 28px;
+  width: auto;
+  object-fit: contain;
+  background: rgba(255, 255, 255, 0.94);
+  padding: 3px 8px;
+  border-radius: 7px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  z-index: 10;
+}
+
 #hud-top-left {
-  top: 16px;
+  top: 52px;
   left: 16px;
   min-width: 240px;
 }
@@ -56,17 +70,6 @@ body,
   gap: 8px;
   font-weight: 800;
   font-size: 14px;
-}
-
-.corner-logo {
-  height: 26px;
-  width: auto;
-  object-fit: contain;
-  background: rgba(255, 255, 255, 0.94);
-  padding: 3px 7px;
-  border-radius: 7px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-  flex-shrink: 0;
 }
 
 .hole-num {
